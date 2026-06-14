@@ -2,42 +2,45 @@
 
 ## Current Position
 
-**Milestone:** 1 — Multi-Page Corporate Website
-**Phase:** 01 — Foundation & Shared Infrastructure
-**Status:** Planned — 5 plans across 3 phases, ready for execution
+**Milestone:** 2 — Custom Headless CMS
+**Phase:** 04 — CMS Backend, Database & API
+**Status:** Planned — 3 new plans across phases 04-06, ready for execution
 
-**Plans created:**
-- 01-01 — Extract shared infrastructure (foundation)
-- 02-01 — Heritage & Services pages (pages)
-- 02-02 — Impact & Process pages (pages)
-- 02-03 — Contact page & form enhancements (pages)
-- 03-01 — Integration, navigation, polish (integration)
+**Milestone 1 (Website):** ✅ Complete — 6 pages, shared design system, mobile nav, fully polished
+
+**Milestone 2 (CMS) Plans created:**
+- 04-01 — Backend server, SQLite database, REST API, authentication, seeding
+- 05-01 — Admin login, dashboard, tabbed content editors, media uploader
+- 06-01 — Frontend API client, page renderers, loading/error states, graceful fallback
 
 ## What Exists
 
-- `index.html` — Complete single-page luxury brand website with 6 sections:
-  - Hero (Global Visibility, Amplified Impact)
-  - About / Heritage (Strategic Partner for Global Prestige)
-  - Services (Bespoke Services — 4 service cards)
-  - Impact (Signature Impact — 40+ markets, $2B+ managed assets)
-  - Process (The Architecture of Scale — 4-phase timeline)
-  - CTA + Modal Inquiry Form (consultation request)
-- `index.css` (924 lines) — Complete Heritage Cinematic Design System with design tokens, typography system, layout grids, responsive breakpoints, animations
-- `index.js` (196 lines) — Sticky header, scroll-spy, intersection observer animations, modal management, form validation
+### Public Website (Complete)
+- 6 HTML pages with a unified luxury design system
+- Shared `index.css` (1117 lines) and `index.js` (377 lines)
+- Mobile hamburger navigation, inline form validation, scroll animations
+
+### CMS (Planned)
+- Node.js/Express backend with SQLite database
+- JWT authentication for admin access
+- REST API for all 12 content types
+- Branded vanilla HTML/CSS/JS admin panel
+- Frontend integration layer with graceful fallback
 
 ## Decisions Made
 
-1. **No frameworks** — Staying with vanilla HTML/CSS/JS
-2. **Multi-page architecture** — Each section becomes its own HTML page
-3. **Shared design system** — All pages share the same `index.css` and `index.js` base
-4. **Luxury editorial aesthetic** — Maintain the premium dark theme with champagne accents
+1. **Custom CMS, not off-the-shelf** — Built specifically for Deb Culture's content types
+2. **SQLite** — Zero-config database, no separate server process needed
+3. **Vanilla admin panel** — Same philosophy as the public site: no frameworks
+4. **JWT auth** — Stateless authentication for admin API access
+5. **Graceful fallback** — Public site must work with or without CMS running
 
 ## Pending Decisions
 
-- Form submission backend (currently client-side only — needs serverless function or third-party service)
-- Deployment platform (Netlify, Vercel, Cloudflare Pages)
-- SEO strategy (meta tags, OpenGraph, structured data)
+- Deployment strategy for the CMS (VPS, Railway, Render, Fly.io)
+- Whether to add a build step in future (SSG with pre-fetched CMS data)
+- Multi-user admin support (currently single admin)
 
 ## Blockers
 
-None currently.
+None.
