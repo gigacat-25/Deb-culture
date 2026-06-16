@@ -21,7 +21,7 @@ INSERT INTO hero (subtitle, headline, description, cta_primary_text, cta_seconda
   'Helping ambitious brands scale influence, prestige, and market presence through bespoke strategic narratives.',
   'Book a Consultation',
   'Explore Services',
-  'https://lh3.googleusercontent.com/aida-public/AB6AXuAb79U5DuDSFZ1NjgJ4pKUvDBYxdBpKQ8Bbu462Y174xEUSe6YhIZ73LhBK9-fLw6OcaUvDkiF1S7LVHmwl9dK8VeGPOHDp8ruQy7rb5gHZRd6DCTqzgLHPDfmr7l2FHI5OvdBsMnMhsT5dXTQ7sC-o_W0yozE8veawbWpn_ENpCrS5WVafIda33p14VvplehJY_V7ZpISnad1fEad--5-KDW4xjha-eROV8LpiDC2Addw64UGe3Pd2YVNBByyYRQD1'
+  '/hero.jpg'
 );
 
 -- ==========================================================================

@@ -1,0 +1,8 @@
+name = "deb-culture-api"
+main = "src/index.ts"
+compatibility_date = "2024-04-03"
+
+[[d1_databases]]
+binding = "DB"
+database_name = "deb-culture-db"
+database_id = "c5c6439a-5e06-407b-8919-21696a40a830"
