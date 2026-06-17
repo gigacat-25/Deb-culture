@@ -9,12 +9,13 @@
     "cf-typegen": "wrangler types"
   },
   "dependencies": {
-    "hono": "^4.3.0",
-    "@clerk/backend": "^1.1.0"
+    "@clerk/backend": "^1.1.0",
+    "deb-culture-root": "file:..",
+    "hono": "^4.3.0"
   },
   "devDependencies": {
     "@cloudflare/workers-types": "^4.20240403.0",
-    "wrangler": "^3.50.0",
-    "typescript": "^5.4.0"
+    "typescript": "^5.4.0",
+    "wrangler": "^3.50.0"
   }
 }
