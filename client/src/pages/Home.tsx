@@ -1,6 +1,7 @@
 import React from 'react';
 import { Link } from 'react-router-dom';
 import { useSEO } from '../hooks/useSEO';
+import heroImage from '../assets/hero.png';
 
 interface HeroData {
   subtitle: string;
@@ -33,7 +34,7 @@ const defaultHomeContent: HomeContent = {
     description: 'Helping ambitious brands scale influence, prestige, and market presence through bespoke strategic narratives.',
     cta_primary_text: 'Book a Consultation',
     cta_secondary_text: 'Explore Services',
-    background_image: 'https://lh3.googleusercontent.com/aida-public/AB6AXuAb79U5DuDSFZ1NjgJ4pKUvDBYxdBpKQ8Bbu462Y174xEUSe6YhIZ73LhBK9-fLw6OcaUvDkiF1S7LVHmwl9dK8VeGPOHDp8ruQy7rb5gHZRd6DCTqzgLHPDfmr7l2FHI5OvdBsMnMhsT5dXTQ7sC-o_W0yozE8veawbWpn_ENpCrS5WVafIda33p14VvplehJY_V7ZpISnad1fEad--5-KDW4xjha-eROV8LpiDC2Addw64UGe3Pd2YVNBByyYRQD1'
+    background_image: heroImage
   },
   teasers: [
     { id: 1, page_key: 'about', label: 'Our Heritage', headline: 'The Strategic Partner for Global Prestige', description: 'We architect influence. Discover how our heritage shapes global brands.', button_text: 'Explore Our Heritage', button_link: '/about' },
