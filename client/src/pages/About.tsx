@@ -1,6 +1,5 @@
 import React from 'react';
 import { Link } from 'react-router-dom';
-import { useFetchContent } from '../hooks/useFetchContent';
 
 interface BrandStory {
   title: string;
@@ -70,11 +69,10 @@ const defaultAboutContent: AboutContent = {
 };
 
 export const About: React.FC = () => {
-  const { data } = useFetchContent<AboutContent>('/api/content/about', defaultAboutContent);
-  const brandStory = data?.brandStory || defaultAboutContent.brandStory;
-  const values = data?.values || defaultAboutContent.values;
-  const quote = data?.quote || defaultAboutContent.quote;
-  const milestones = data?.milestones || defaultAboutContent.milestones;
+  const brandStory = defaultAboutContent.brandStory;
+  const values = defaultAboutContent.values;
+  const quote = defaultAboutContent.quote;
+  const milestones = defaultAboutContent.milestones;
 
   return (
     <main>

@@ -1,6 +1,5 @@
 import React from 'react';
 import { Link } from 'react-router-dom';
-import { useFetchContent } from '../hooks/useFetchContent';
 
 interface ServiceItem {
   icon: string;
@@ -48,8 +47,7 @@ const defaultServicesContent: ServicesContent = {
 };
 
 export const Services: React.FC = () => {
-  const { data } = useFetchContent<ServicesContent>('/api/content/services', defaultServicesContent);
-  const services = data?.services || defaultServicesContent.services;
+  const services = defaultServicesContent.services;
 
   return (
     <main>

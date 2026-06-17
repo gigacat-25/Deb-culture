@@ -1,6 +1,5 @@
 import React from 'react';
 import { Link } from 'react-router-dom';
-import { useFetchContent } from '../hooks/useFetchContent';
 import { useSEO } from '../hooks/useSEO';
 
 interface HeroData {
@@ -50,9 +49,8 @@ interface HomeProps {
 }
 
 export const Home: React.FC<HomeProps> = ({ onOpenConsultation }) => {
-  const { data } = useFetchContent<HomeContent>('/api/content/home', defaultHomeContent);
-  const hero = data?.hero || defaultHomeContent.hero;
-  const teasers = data?.teasers || defaultHomeContent.teasers;
+  const hero = defaultHomeContent.hero;
+  const teasers = defaultHomeContent.teasers;
 
   useSEO(
     'Deb Culture & Co. | Global Visibility & Amplified Impact',

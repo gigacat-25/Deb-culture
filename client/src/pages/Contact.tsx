@@ -1,5 +1,4 @@
 import React, { useState } from 'react';
-import { useFetchContent } from '../hooks/useFetchContent';
 
 interface ContactInfoItem {
   info_type: string;
@@ -33,11 +32,10 @@ const defaultContactContent: ContactContent = {
 };
 
 export const Contact: React.FC = () => {
-  const { data } = useFetchContent<ContactContent>('/api/content/contact', defaultContactContent);
-  const offices = data?.offices || defaultContactContent.offices;
-  const email = data?.email || defaultContactContent.email;
-  const responseTime = data?.responseTime || defaultContactContent.responseTime;
-  const faq = data?.faq || defaultContactContent.faq;
+  const offices = defaultContactContent.offices;
+  const email = defaultContactContent.email;
+  const responseTime = defaultContactContent.responseTime;
+  const faq = defaultContactContent.faq;
 
   const [name, setName] = useState('');
   const [clientEmail, setClientEmail] = useState('');

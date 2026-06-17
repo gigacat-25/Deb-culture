@@ -1,6 +1,5 @@
 import React from 'react';
 import { Link } from 'react-router-dom';
-import { useFetchContent } from '../hooks/useFetchContent';
 
 interface MetricItem {
   metric_value: string;
@@ -92,11 +91,10 @@ const defaultImpactContent: ImpactContent = {
 };
 
 export const Impact: React.FC = () => {
-  const { data } = useFetchContent<ImpactContent>('/api/content/impact', defaultImpactContent);
-  const metrics = data?.metrics || defaultImpactContent.metrics;
-  const caseStudies = data?.caseStudies || defaultImpactContent.caseStudies;
-  const testimonials = data?.testimonials || defaultImpactContent.testimonials;
-  const sectors = data?.sectors || defaultImpactContent.sectors;
+  const metrics = defaultImpactContent.metrics;
+  const caseStudies = defaultImpactContent.caseStudies;
+  const testimonials = defaultImpactContent.testimonials;
+  const sectors = defaultImpactContent.sectors;
 
   return (
     <main>

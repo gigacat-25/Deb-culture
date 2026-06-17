@@ -1,6 +1,5 @@
 import React from 'react';
 import { Link } from 'react-router-dom';
-import { useFetchContent } from '../hooks/useFetchContent';
 
 interface PhaseItem {
   phase_number: number;
@@ -80,9 +79,8 @@ const defaultProcessContent: ProcessContent = {
 };
 
 export const Process: React.FC = () => {
-  const { data } = useFetchContent<ProcessContent>('/api/content/process', defaultProcessContent);
-  const phases = data?.phases || defaultProcessContent.phases;
-  const differentiators = data?.differentiators || defaultProcessContent.differentiators;
+  const phases = defaultProcessContent.phases;
+  const differentiators = defaultProcessContent.differentiators;
 
   return (
     <main>
