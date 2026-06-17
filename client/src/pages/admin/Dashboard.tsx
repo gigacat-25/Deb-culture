@@ -17,6 +17,12 @@ const TABS: TabConfig[] = [
   { id: 'contact', label: 'Contact', icon: 'contact_page' }
 ];
 
+const API_URL = import.meta.env.VITE_API_URL || '';
+const apiFetch = (path: string, init?: RequestInit) => {
+  const target = path.startsWith('/') ? `${API_URL}${path}` : path;
+  return fetch(target, init);
+};
+
 export const Dashboard: React.FC = () => {
   const { isLoaded, isSignedIn, getToken } = useAuth();
   const { user } = useUser();
@@ -68,18 +74,18 @@ export const Dashboard: React.FC = () => {
     setLoading(true);
     try {
       // Fetch site settings
-      const settingsRes = await fetch('/api/content/settings');
+      const settingsRes = await apiFetch('/api/content/settings');
       if (settingsRes.ok) setSettings(await settingsRes.json());
 
       // Fetch Hero
-      const homeRes = await fetch('/api/content/home');
+      const homeRes = await apiFetch('/api/content/home');
       if (homeRes.ok) {
         const homeData = await homeRes.json();
         if (homeData.hero) setHero(homeData.hero);
       }
 
       // Fetch About
-      const aboutRes = await fetch('/api/content/about');
+      const aboutRes = await apiFetch('/api/content/about');
       if (aboutRes.ok) {
         const aboutData = await aboutRes.json();
         setAbout({
@@ -94,14 +100,14 @@ export const Dashboard: React.FC = () => {
       }
 
       // Fetch Services
-      const servicesRes = await fetch('/api/content/services');
+      const servicesRes = await apiFetch('/api/content/services');
       if (servicesRes.ok) {
         const servicesData = await servicesRes.json();
         setServices(servicesData.services || []);
       }
 
       // Fetch Impact (metrics and case studies)
-      const impactRes = await fetch('/api/content/impact');
+      const impactRes = await apiFetch('/api/content/impact');
       if (impactRes.ok) {
         const impactData = await impactRes.json();
         setMetrics(impactData.metrics || []);
@@ -109,7 +115,7 @@ export const Dashboard: React.FC = () => {
       }
 
       // Fetch Process
-      const processRes = await fetch('/api/content/process');
+      const processRes = await apiFetch('/api/content/process');
       if (processRes.ok) {
         const processData = await processRes.json();
         setProcessPhases(processData.phases || []);
@@ -140,7 +146,7 @@ export const Dashboard: React.FC = () => {
     try {
       const headers = await getAuthHeaders();
       for (const [key, value] of Object.entries(settings)) {
-        await fetch('/api/admin/settings', {
+        await apiFetch('/api/admin/settings', {
           method: 'PUT',
           headers,
           body: JSON.stringify({ key, value })
@@ -158,7 +164,7 @@ export const Dashboard: React.FC = () => {
     setSaveStatus('Saving hero...');
     try {
       const headers = await getAuthHeaders();
-      const res = await fetch('/api/admin/hero', {
+      const res = await apiFetch('/api/admin/hero', {
         method: 'PUT',
         headers,
         body: JSON.stringify(hero)
@@ -181,7 +187,7 @@ export const Dashboard: React.FC = () => {
       const headers = await getAuthHeaders();
       
       // Update Brand Story (id = 1 in database)
-      await fetch('/api/admin/about/1', {
+      await apiFetch('/api/admin/about/1', {
         method: 'PUT',
         headers,
         body: JSON.stringify({
@@ -194,7 +200,7 @@ export const Dashboard: React.FC = () => {
       });
 
       // Update Leadership Quote (id = 5 in database)
-      await fetch('/api/admin/about/5', {
+      await apiFetch('/api/admin/about/5', {
         method: 'PUT',
         headers,
         body: JSON.stringify({
@@ -214,7 +220,7 @@ export const Dashboard: React.FC = () => {
     setSaveStatus(`Saving service card ${id}...`);
     try {
       const headers = await getAuthHeaders();
-      const res = await fetch(`/api/admin/services/${id}`, {
+      const res = await apiFetch(`/api/admin/services/${id}`, {
         method: 'PUT',
         headers,
         body: JSON.stringify(updatedCard)
@@ -235,7 +241,7 @@ export const Dashboard: React.FC = () => {
     setSaveStatus(`Saving metric...`);
     try {
       const headers = await getAuthHeaders();
-      const res = await fetch(`/api/admin/metrics/${id}`, {
+      const res = await apiFetch(`/api/admin/metrics/${id}`, {
         method: 'PUT',
         headers,
         body: JSON.stringify(updatedMetric)
@@ -256,7 +262,7 @@ export const Dashboard: React.FC = () => {
     setSaveStatus(`Saving case study...`);
     try {
       const headers = await getAuthHeaders();
-      const res = await fetch(`/api/admin/case-studies/${id}`, {
+      const res = await apiFetch(`/api/admin/case-studies/${id}`, {
         method: 'PUT',
         headers,
         body: JSON.stringify(updatedCase)
@@ -277,7 +283,7 @@ export const Dashboard: React.FC = () => {
     setSaveStatus(`Saving process phase...`);
     try {
       const headers = await getAuthHeaders();
-      const res = await fetch(`/api/admin/process-phases/${id}`, {
+      const res = await apiFetch(`/api/admin/process-phases/${id}`, {
         method: 'PUT',
         headers,
         body: JSON.stringify(updatedPhase)
@@ -295,6 +301,7 @@ export const Dashboard: React.FC = () => {
   };
 
   if (!isUserAuthenticated) {
+
     return (
       <div style={{ textAlign: 'center', padding: '100px 24px', backgroundColor: 'var(--color-bg)' }}>
         <h2 className="headline-md">Access Restricted</h2>
